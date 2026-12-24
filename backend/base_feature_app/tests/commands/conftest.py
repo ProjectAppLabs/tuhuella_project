@@ -10,5 +10,13 @@ ENABLE_SILK=true, which is off by default in the test environment).
 import sys
 from unittest.mock import MagicMock
 
+import pytest
+
 sys.modules.setdefault('silk', MagicMock())
 sys.modules.setdefault('silk.models', MagicMock())
+
+
+@pytest.fixture(autouse=True)
+def seeders_run_in_development(settings):
+    """Give every seeder its environment, whatever a local .env says."""
+    settings.DJANGO_ENV = 'development'

@@ -1,9 +1,9 @@
 import random
 from datetime import timedelta
 
-from django.core.management.base import BaseCommand
 from django.utils import timezone
 
+from base_feature_app.management.commands._guards import FakeDataCommand
 from base_feature_app.models import (
     AdoptionApplication,
     ClinicalHistoryEntry,
@@ -32,7 +32,7 @@ STATUS_CYCLE = [
 ]
 
 
-class Command(BaseCommand):
+class Command(FakeDataCommand):
     help = 'Create PostAdoptionFollowUp and ClinicalHistoryEntry records for approved adoptions'
 
     def handle(self, *args, **options):

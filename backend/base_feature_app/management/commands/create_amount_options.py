@@ -1,4 +1,4 @@
-from django.core.management.base import BaseCommand
+from base_feature_app.management.commands._guards import FakeDataCommand
 from base_feature_app.models import DonationAmountOption, SponsorshipAmountOption
 
 
@@ -27,7 +27,7 @@ SPONSORSHIP_AMOUNTS = [
 ]
 
 
-class Command(BaseCommand):
+class Command(FakeDataCommand):
     help = 'Create donation and sponsorship amount options (idempotent)'
 
     def add_arguments(self, parser):

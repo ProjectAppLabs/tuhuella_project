@@ -1,5 +1,5 @@
 from faker import Faker
-from django.core.management.base import BaseCommand
+from base_feature_app.management.commands._guards import FakeDataCommand
 from base_feature_app.models import User
 
 fake = Faker()
@@ -102,7 +102,7 @@ def _create_fixed_users(data_list, role):
     return created
 
 
-class Command(BaseCommand):
+class Command(FakeDataCommand):
     help = 'Create User records for Tuhuella (fixed seed accounts + Faker batch)'
 
     def add_arguments(self, parser):

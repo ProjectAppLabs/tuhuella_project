@@ -1,8 +1,8 @@
 import urllib.request
 
 from django.core.files.base import ContentFile
-from django.core.management.base import BaseCommand
 
+from base_feature_app.management.commands._guards import FakeDataCommand
 from base_feature_app.models import Shelter
 from django_attachments.models import Library, Attachment
 
@@ -15,7 +15,7 @@ def _build_cover_url(shelter_id):
     return f'https://picsum.photos/seed/shelter-{shelter_id}/{COVER_WIDTH}/{COVER_HEIGHT}'
 
 
-class Command(BaseCommand):
+class Command(FakeDataCommand):
     help = 'Download a placeholder cover image for every Shelter without one (idempotent).'
 
     def add_arguments(self, parser):

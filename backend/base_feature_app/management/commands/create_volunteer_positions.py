@@ -1,8 +1,8 @@
 import random
 
-from django.core.management.base import BaseCommand
 from faker import Faker
 
+from base_feature_app.management.commands._guards import FakeDataCommand
 from base_feature_app.models import User, VolunteerApplication, VolunteerPosition
 
 fake = Faker('es_CO')
@@ -143,7 +143,7 @@ POSITIONS = [
 ]
 
 
-class Command(BaseCommand):
+class Command(FakeDataCommand):
     help = 'Create VolunteerPosition records for Tu Huella'
 
     def add_arguments(self, parser):

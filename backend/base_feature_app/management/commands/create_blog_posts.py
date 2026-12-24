@@ -1,8 +1,8 @@
 import random
 
-from django.core.management.base import BaseCommand
 from django.utils import timezone
 
+from base_feature_app.management.commands._guards import FakeDataCommand
 from base_feature_app.models import BlogPost
 
 
@@ -717,7 +717,7 @@ def _build_sample_content_json(title, lang='es'):
     }
 
 
-class Command(BaseCommand):
+class Command(FakeDataCommand):
     help = 'Create sample blog posts for development (3-10 per category)'
 
     def add_arguments(self, parser):

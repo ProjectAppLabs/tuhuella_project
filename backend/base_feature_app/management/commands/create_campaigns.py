@@ -5,9 +5,9 @@ from io import BytesIO
 
 from faker import Faker
 from django.core.files.base import ContentFile
-from django.core.management.base import BaseCommand
 from django.utils import timezone
 
+from base_feature_app.management.commands._guards import FakeDataCommand
 from base_feature_app.models import Campaign, Shelter, User
 from django_attachments.models import Library, Attachment
 
@@ -42,7 +42,7 @@ CAMPAIGN_DESCRIPTIONS_EN = [
 ]
 
 
-class Command(BaseCommand):
+class Command(FakeDataCommand):
     help = 'Create Campaign records for Tu Huella'
 
     def add_arguments(self, parser):

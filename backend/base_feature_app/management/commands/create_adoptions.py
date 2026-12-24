@@ -1,15 +1,15 @@
 import random
 
-from django.core.management.base import BaseCommand
 from django.utils import timezone
 from faker import Faker
 
+from base_feature_app.management.commands._guards import FakeDataCommand
 from base_feature_app.models import AdoptionApplication, Animal, AnimalStatusHistory, User
 
 fake = Faker()
 
 
-class Command(BaseCommand):
+class Command(FakeDataCommand):
     help = 'Create AdoptionApplication records for Mi Huella'
 
     def add_arguments(self, parser):

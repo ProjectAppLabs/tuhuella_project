@@ -3,16 +3,16 @@ import urllib.request
 from pathlib import Path
 
 from django.core.files.base import ContentFile
-from django.core.management.base import BaseCommand
 from django.db.models import Q
 
+from base_feature_app.management.commands._guards import FakeDataCommand
 from base_feature_app.models import Shelter
 
 SAMPLE_VIDEO_URL = 'https://www.w3schools.com/html/mov_bbb.mp4'
 SAMPLE_VIDEO_CACHE = Path(tempfile.gettempdir()) / 'tuhuella_sample_shelter_video.mp4'
 
 
-class Command(BaseCommand):
+class Command(FakeDataCommand):
     help = 'Assign a sample MP4 to every Shelter without a video (idempotent).'
 
     def add_arguments(self, parser):

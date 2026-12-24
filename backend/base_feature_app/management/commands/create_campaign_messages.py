@@ -1,7 +1,7 @@
 import random
 
-from django.core.management.base import BaseCommand
 
+from base_feature_app.management.commands._guards import FakeDataCommand
 from base_feature_app.models import Campaign, CampaignMessage, User
 
 SHELTER_INQUIRY = [
@@ -27,7 +27,7 @@ APPROVAL_MSG = [
 ]
 
 
-class Command(BaseCommand):
+class Command(FakeDataCommand):
     help = 'Create CampaignMessage records for campaigns in review'
 
     def handle(self, *args, **options):

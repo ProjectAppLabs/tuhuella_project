@@ -1,9 +1,9 @@
 import random
 from datetime import timedelta
 
-from django.core.management.base import BaseCommand
 from django.utils import timezone
 
+from base_feature_app.management.commands._guards import FakeDataCommand
 from base_feature_app.models import (
     AdoptionApplication,
     AdoptionApplicationEvent,
@@ -22,7 +22,7 @@ EVENT_DESCRIPTIONS = [
 ]
 
 
-class Command(BaseCommand):
+class Command(FakeDataCommand):
     help = 'Create AdoptionApplicationEvent records for applications in interview/approved status'
 
     def add_arguments(self, parser):

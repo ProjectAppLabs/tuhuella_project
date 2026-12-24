@@ -3,8 +3,9 @@ import re
 from io import StringIO
 
 from django.conf import settings
-from django.core.management.base import BaseCommand
 from django.core.management import call_command
+
+from base_feature_app.management.commands._guards import FakeDataCommand
 
 
 # Maps: (command_name, args, display_label)
@@ -81,7 +82,7 @@ def _extract_summary(output_text):
     return ', '.join(parts)
 
 
-class Command(BaseCommand):
+class Command(FakeDataCommand):
     help = 'Create all fake data for Tuhuella in the correct order'
 
     def handle(self, *args, **options):
@@ -97,14 +98,14 @@ class Command(BaseCommand):
         settings.EMAIL_BACKEND = 'django.core.mail.backends.dummy.EmailBackend'
 
         try:
-            self._run_steps()
+            self._run_steps(options['allow_production'])
         finally:
             # Restore logger levels
             for name, level in saved_levels.items():
                 logging.getLogger(name).setLevel(level)
             settings.EMAIL_BACKEND = saved_email_backend
 
-    def _run_steps(self):
+    def _run_steps(self, allow_production):
         self.stdout.write('')
         self.stdout.write(self.style.SUCCESS('  Tuhuella — Creating fake data...'))
         self.stdout.write(self.style.SUCCESS('  ' + '─' * LINE_WIDTH))
@@ -118,7 +119,10 @@ class Command(BaseCommand):
             buffer = StringIO()
 
             try:
-                call_command(cmd_name, *cmd_args, stdout=buffer, stderr=StringIO())
+                # Each step refuses on its own, so the permission travels with the call.
+                call_command(
+                    cmd_name, *cmd_args, allow_production=allow_production, stdout=buffer, stderr=StringIO(),
+                )
                 summary = _extract_summary(buffer.getvalue())
                 dots = '.' * (LINE_WIDTH - len(label) - len(summary) - 6)
                 self.stdout.write(self.style.SUCCESS(

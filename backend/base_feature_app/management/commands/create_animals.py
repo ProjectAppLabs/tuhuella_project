@@ -1,7 +1,7 @@
 import random
 
 from faker import Faker
-from django.core.management.base import BaseCommand
+from base_feature_app.management.commands._guards import FakeDataCommand
 from base_feature_app.models import Animal, Shelter
 
 fake_es = Faker('es_CO')
@@ -53,7 +53,7 @@ SPECIAL_NEEDS_EN = [
 ]
 
 
-class Command(BaseCommand):
+class Command(FakeDataCommand):
     help = 'Create Animal records for Tu Huella'
 
     def add_arguments(self, parser):

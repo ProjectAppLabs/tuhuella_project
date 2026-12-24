@@ -1,13 +1,13 @@
 import random
 from datetime import timedelta
 
-from django.core.management.base import BaseCommand
 from django.utils import timezone
 
+from base_feature_app.management.commands._guards import FakeDataCommand
 from base_feature_app.models import Animal, AnimalDiseaseScreening
 
 
-class Command(BaseCommand):
+class Command(FakeDataCommand):
     help = 'Create AnimalDiseaseScreening records for existing animals'
 
     def handle(self, *args, **options):
