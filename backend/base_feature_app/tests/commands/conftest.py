@@ -17,6 +17,6 @@ sys.modules.setdefault('silk.models', MagicMock())
 
 
 @pytest.fixture(autouse=True)
-def seeders_run_in_development(settings):
-    """Give every seeder its environment, whatever a local .env says."""
-    settings.DJANGO_ENV = 'development'
+def box_is_for_development(monkeypatch):
+    """Declare the environment of every command test, whatever a local .env says."""
+    monkeypatch.setenv('DJANGO_ENV', 'development')

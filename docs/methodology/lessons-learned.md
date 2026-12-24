@@ -109,7 +109,7 @@ source venv/bin/activate && <command>
 - 21 management commands create realistic test data (one per model + orchestrator + delete)
 - Run in dependency order via `python manage.py create_fake_data`
 - Delete all via `python manage.py delete_fake_data` (preserves superusers)
-- They refuse to run unless `DJANGO_ENV` is `development`; `--allow-production` is only for a deliberate refresh of staging. A new command inherits from `FakeDataCommand` (`commands/_guards.py`): `test_fake_data_guard.py` walks the folder and fails if it does not
+- They run only where `DJANGO_ENV` is declared as `development` or `test`; `--allow-production` is only for a deliberate refresh of staging. A new command inherits from `FakeDataCommand` (`commands/_guards.py`): `test_fake_data_guard.py` walks the folder and fails if it does not
 - `seed_amount_options` seeds predefined donation/sponsorship amounts
 - Uses Faker for realistic names, descriptions, etc.
 
