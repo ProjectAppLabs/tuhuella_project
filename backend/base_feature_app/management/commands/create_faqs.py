@@ -1,4 +1,4 @@
-from django.core.management.base import BaseCommand
+from base_feature_app.management.commands._guards import FakeDataCommand
 from base_feature_app.models import FAQTopic, FAQItem
 
 
@@ -286,7 +286,7 @@ FAQ_DATA = {
 }
 
 
-class Command(BaseCommand):
+class Command(FakeDataCommand):
     help = 'Create FAQ topics and items'
 
     def add_arguments(self, parser):

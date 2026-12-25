@@ -4,8 +4,8 @@ from pathlib import Path
 
 from faker import Faker
 from django.core.files.base import ContentFile
-from django.core.management.base import BaseCommand
 from django.utils import timezone
+from base_feature_app.management.commands._guards import FakeDataCommand
 from base_feature_app.models import User, Shelter, ShelterMembership
 from django_attachments.models import Library, Attachment
 
@@ -65,7 +65,7 @@ DESCRIPTIONS_EN = [
 ]
 
 
-class Command(BaseCommand):
+class Command(FakeDataCommand):
     help = 'Create Shelter records for Tuhuella (fixed seed shelters + Faker batch)'
 
     def add_arguments(self, parser):

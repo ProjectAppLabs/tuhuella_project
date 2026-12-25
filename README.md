@@ -573,6 +573,8 @@ python manage.py create_sponsorships 15
 
 **Note:** The `create_users` command never deletes superusers or staff.
 
+**Development only:** every command that creates, replaces or deletes fake data runs only where `DJANGO_ENV` is declared as `development` or `test`: these ones, `delete_fake_data` and the two `backfill_shelter_*`. If it is missing or says anything else, they refuse before touching the database and explain why. Staging is a published site, so it refuses as well: to refresh it on purpose, add `--allow-production` to the command. A test harness never passes that option; it points `DJANGO_ENV` and the database at a copy of its own.
+
 #### Delete Fake Data
 
 ```bash

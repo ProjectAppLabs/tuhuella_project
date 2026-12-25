@@ -1,12 +1,12 @@
 import random
 
-from django.core.management.base import BaseCommand
 from django.utils import timezone
 from datetime import timedelta
+from base_feature_app.management.commands._guards import FakeDataCommand
 from base_feature_app.models import Subscription, Sponsorship
 
 
-class Command(BaseCommand):
+class Command(FakeDataCommand):
     help = 'Create Subscription records for Mi Huella'
 
     def add_arguments(self, parser):

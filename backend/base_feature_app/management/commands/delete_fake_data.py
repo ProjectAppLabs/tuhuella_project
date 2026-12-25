@@ -1,5 +1,4 @@
-from django.core.management.base import BaseCommand
-
+from base_feature_app.management.commands._guards import FakeDataCommand
 from base_feature_app.models import (
     AdopterIntent,
     Animal,
@@ -35,7 +34,7 @@ from base_feature_app.models import (
 )
 
 
-class Command(BaseCommand):
+class Command(FakeDataCommand):
     help = 'Delete all fake Tuhuella data (--confirm required). Superusers are always preserved.'
 
     def add_arguments(self, parser):
